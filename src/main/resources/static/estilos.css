@@ -1,0 +1,71 @@
+/* —— Paleta ———————————————————————— */
+:root {
+    --azul-primario: #0B1623;
+    --azul-secundario: #102030;
+    --acento: #1B6EC2;
+    --gris: #dfe6ee;
+}
+
+/* —— Fondo general ————————————————————— */
+body {
+    background-color: var(--azul-primario) !important;
+    color: white !important;
+}
+
+/* —— Tarjetas ——————————————————————— */
+.card {
+    border-radius: 15px;
+    border: none;
+    overflow: hidden;
+}
+
+/* —— Encabezados ———————————————————— */
+.card-header {
+    background-color: var(--azul-secundario) !important;
+    color: white !important;
+}
+
+.card h4, .card h3, h2 {
+    font-weight: bold;
+}
+
+/* —— Tablas ————————————————————————— */
+.table thead {
+    background-color: var(--azul-secundario) !important;
+    color: white !important;
+}
+
+.table tbody tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* —— Botones ————————————————————————— */
+.btn-primary {
+    background-color: var(--acento) !important;
+    border: none !important;
+}
+
+.btn-light {
+    background: #ffffff !important;
+    color: var(--azul-primario) !important;
+    font-weight: bold;
+}
+
+/* —— Navbar ————————————————————————— */
+.navbar-dark {
+    background-color: var(--azul-secundario) !important;
+}
+
+.nav-link.active {
+    font-weight: bold;
+    color: var(--acento) !important;
+}
+
+.nav-link:hover {
+    color: var(--acento) !important;
+}
+
+/* —— Inputs ————————————————————————— */
+.form-control, .form-select {
+    border-radius: 10px;
+}

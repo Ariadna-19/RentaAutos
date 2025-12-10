@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Cliente</title>
+
+    <style>
+        body {
+            background-color: #0B1623;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 50%;
+            margin: 40px auto;
+            background: #152238;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        label {
+            color: white;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            background: #4A90E2;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #357ABD;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2 th:text="${cliente.id == null ? 'Nuevo Cliente' : 'Editar Cliente'}"></h2>
+
+        <!-- IMPORTANTE: AQUI VA LA RUTA CORRECTA -->
+        <form action="/clientes/guardar" method="post">
+
+            <input type="hidden" name="id" th:value="${cliente.id}"/>
+
+            <label>Nombre</label>
+            <input type="text" name="nombre" class="form-control" th:value="${cliente.nombre}" required>
+
+            <label>Apellidos</label>
+            <input type="text" name="apellidos" class="form-control" th:value="${cliente.apellidos}" required>
+
+            <label>Correo electrónico</label>
+            <input type="email" name="email" class="form-control" th:value="${cliente.email}" required>
+
+            <label>Número de licencia</label>
+            <input type="text" name="numLicencia" class="form-control" th:value="${cliente.numLicencia}" required>
+
+            <label>Teléfono</label>
+            <input type="text" name="telefono" class="form-control" th:value="${cliente.telefono}">
+
+            <label>Dirección</label>
+            <textarea name="direccion" class="form-control" th:text="${cliente.direccion}"></textarea>
+
+            <button type="submit">Guardar</button>
+        </form>
+    </div>
+</body>
+</html>

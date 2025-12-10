@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Vehículos | RentaAutos UV</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/estilos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">🚗 RentaAutos UV</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    
+                    <li class="nav-item"><a class="nav-link active" href="/vehiculos">Vehículos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/clientes">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/rentas">Rentas</a></li>
+                    
+                    <li class="nav-item border-start ms-2 ps-2" sec:authorize="hasRole('ADMIN')">
+                        <a class="nav-link text-warning" href="/usuarios/nuevo">
+                            <i class="bi bi-person-plus-fill"></i> Usuarios
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-3 d-flex align-items-center">
+                        <span class="text-light me-2 small">
+                            Hola, <span sec:authentication="name">Usuario</span>
+                        </span>
+                        <form th:action="@{/logout}" method="post" class="m-0">
+                            <button class="btn btn-outline-danger btn-sm" type="submit">Salir</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold text-dark">Inventario de Vehículos</h2>
+                <p class="text-muted">Administra la disponibilidad y precios de la flota.</p>
+            </div>
+            <a th:href="@{/vehiculos/nuevo}" class="btn btn-primary btn-lg shadow-sm">
+                <i class="bi bi-plus-circle"></i> Nuevo Vehículo
+            </a>
+        </div>
+
+        <div class="card shadow border-0">
+            <div class="card-body p-0">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-dark text-uppercase small">
+                        <tr>
+                            <th class="ps-4">Modelo</th>
+                            <th>Placa</th>
+                            <th>Año</th>
+                            <th>Km Actual</th>
+                            <th>Precio / Día</th>
+                            <th>Estado</th>
+                            <th class="text-end pe-4">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="v : ${listaVehiculos}">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3 d-flex justify-content-center align-items-center bg-light rounded" style="width: 50px; height: 50px;">
+                                        <i class="bi bi-car-front-fill text-primary fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold" th:text="${v.modelo.marca.nombre} + ' ' + ${v.modelo.nombre}">Marca Modelo</div>
+                                        <div class="small text-muted" th:text="${v.modelo.tipo}">Tipo</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td th:text="${v.placa}" class="fw-bold font-monospace">X-123</td>
+                            <td th:text="${v.anio}">2024</td>
+                            <td th:text="${v.kilometrajeActual} + ' km'">0 km</td>
+                            <td class="text-success fw-bold" th:text="'$' + ${v.precioDiario}">$0.00</td>
+                            <td>
+                                <span class="badge rounded-pill"
+                                      th:classappend="${v.estado.id == 1 ? 'text-bg-success' : (v.estado.id == 2 ? 'text-bg-primary' : 'text-bg-danger')}"
+                                      th:text="${v.estado.nombre}">
+                                    Estado
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-outline-secondary" title="Editar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div th:if="${listaVehiculos.empty}" class="alert alert-warning mt-4 text-center shadow-sm">
+            <i class="bi bi-exclamation-triangle me-2"></i> No hay vehículos registrados. ¡Comienza agregando uno!
+        </div>
+
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

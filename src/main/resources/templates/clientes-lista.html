@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes | RentaAutos UV</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/dashboard">🚗 RentaAutos UV</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/vehiculos">Vehículos</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/clientes">Clientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="/rentas">Rentas</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <div>
+            <h2 class="fw-bold text-dark">Clientes Registrados</h2>
+            <p class="text-muted">Listado completo de clientes.</p>
+        </div>
+        <a href="/clientes/nuevo" class="btn btn-primary">
+            <i class="bi bi-person-plus-fill"></i> Nuevo Cliente
+        </a>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark text-uppercase small">
+                    <tr>
+                        <th class="ps-4">Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th class="text-end pe-4">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="c : ${listaClientes}">
+                        <td class="ps-4 fw-bold" th:text="${c.nombre}"></td>
+                        <td th:text="${c.telefono}"></td>
+                        <td th:text="${c.email}"></td>
+
+                        <td class="text-end pe-4">
+                            <a th:href="@{/clientes/editar/{id}(id=${c.id})}" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
